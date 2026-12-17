@@ -28,8 +28,8 @@ export default defineConfig({
   ],
   // 常驻组件：注册 SW + 挂新版本提示
   globalUIComponents: [path.join(__dirname, '__sites__/_pwa-update.tsx')],
-  // 组件不自带样式副作用，文档站自己把样式挂进来
-  globalStyles: path.join(__dirname, 'tailwind.css'),
+  // 组件不自带样式副作用，文档站自己把样式挂进来（样式文件随站点放 __sites__）
+  globalStyles: path.join(__dirname, '__sites__/tailwind.css'),
   builderConfig: {
     server: {
       port: 4321,

@@ -20,7 +20,7 @@
 - 测试放 `__tests__/`，用 `@rstest/core` 的 `expect/test`，不要引 vitest；`__tests__/rstest.setup.ts` 里已显式 `afterEach(cleanup)`，别删。配置见 `rstest.config.ts`。
 - 文档站根目录是 `__sites__`（不是 `docs/`）。demo 写在 `jsx preview` 代码块里，`export default` 一个无 props 的组件；文档里的包名 import 通过 Rspress 别名指向 `src/`，改源码即时生效。
 - 文档站开发/预览端口在 `rspress.config.ts` 的 `builderConfig.server.port` 固定为 4321。
-- 文档 demo 使用 Tailwind CSS class 写布局。Tailwind v4 在根目录 `tailwind.css` 引入（同时引入 `src/style.css`），`rspress.config.ts` 通过 `globalStyles` 与 `pluginTailwindcss()` 接入。Tailwind 直接扫描 `.mdx` 文本，class 要写成完整静态字符串，不要拼接。
+- 文档 demo 使用 Tailwind CSS class 写布局。Tailwind v4 在 `__sites__/tailwind.css` 引入（相对路径 `../src/style.css` 引入组件样式），`rspress.config.ts` 通过 `globalStyles` 与 `pluginTailwindcss()` 接入。Tailwind 直接扫描 `.mdx` 文本，class 要写成完整静态字符串，不要拼接。
 - 部署到 GitHub Pages 项目页时必须设 `DOC_BASE=/react-kbar/`：`rspress.config.ts` 用它设置 base 并注入 `__DOC_BASE__`，PWA 的 manifest / icon 绝对路径也依赖它。
 - PWA：静态资源在 `__sites__/public`，`__sites__/_pwa-update.tsx` 常驻注册 SW 与更新提示；`scripts/stamp.mjs` 把同一个构建戳写进 HTML 和 `sw.js`。
 - PWA 更新提示依赖 SW 字节变化：`scripts/stamp.mjs` 用 `node:crypto` 对 `doc_build/` 内容算指纹（排除 `sw.js`、HTML 先剥旧戳再计入）。**不要用 `@jswork/build-stamp` 的 `computeBuildHash`**——它只认 `name-hash.ext`（连字符），而 Rspress 产物是 `name.hash.ext`（点号），会导致指纹恒定、`sw.js` 永不更新。

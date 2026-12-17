@@ -4,7 +4,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* 组件样式仍由库本体提供，这里只做文档站全局引入 */
-@import './src/style.css';
+@import '../src/style.css';
 
 /* 文档站的 ⌘K 搜索已通过 rspress.config.ts 的 search:false 关闭，
    SearchPanel 不再注册快捷键，但导航栏搜索按钮仍会渲染，这里一并隐藏避免误导 */
@@ -12,4 +12,3 @@
 .rp-search-button--mobile {
   display: none !important;
 }
-
