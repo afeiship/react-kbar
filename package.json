@@ -1,6 +1,6 @@
 {
   "name": "@jswork/react-kbar",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Command palette for React, powered by kbar.",
   "homepage": "https://afeiship.github.io/react-kbar/",
   "license": "MIT",
