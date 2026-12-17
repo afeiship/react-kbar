@@ -1,0 +1,88 @@
+---
+title: 介绍
+---
+
+# react-kbar
+
+基于 [kbar](https://github.com/timc1/kbar) 的 React 命令面板（Cmd/Ctrl + K）封装：开箱即用的浮层、搜索框和结果列表，样式独立可调。
+
+```jsx preview
+import ReactKbar from '@jswork/react-kbar';
+
+const actions = [
+  {
+    id: 'blog',
+    name: 'Blog',
+    shortcut: ['b'],
+    keywords: 'writing words',
+    perform: () => (window.location.pathname = 'blog'),
+  },
+  {
+    id: 'contact',
+    name: 'Contact',
+    shortcut: ['c'],
+    keywords: 'email',
+    perform: () => (window.location.pathname = 'contact'),
+  },
+];
+
+export default () => {
+  return (
+    <ReactKbar actions={actions}>
+      <div className="flex h-40 flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-slate-300 bg-slate-50 text-slate-500">
+        <kbd className="rounded-md border border-slate-300 bg-white px-3 py-1.5 font-mono text-sm shadow-sm">
+          ⌘ K
+        </kbd>
+        <span className="text-sm">按下快捷键，或点击按钮打开命令面板</span>
+        <button
+          type="button"
+          className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white"
+          onClick={() => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', metaKey: true }))}
+        >
+          打开命令面板
+        </button>
+      </div>
+    </ReactKbar>
+  );
+};
+```
+
+## 特点
+
+- 基于 kbar 最新版（1.x），支持键盘导航、分组、父子级 action
+- 浮层、搜索框、结果列表开箱即用，类名统一 `react-kbar__*` 前缀
+- 样式是独立产物 `dist/style.css`，引不引、在哪引由使用方决定
+- 同时提供默认导出与具名导出 `ReactKbar`
+
+## 安装
+
+```bash
+pnpm add @jswork/react-kbar
+```
+
+## 使用
+
+```jsx
+import ReactKbar from '@jswork/react-kbar';
+import '@jswork/react-kbar/style.css';
+
+const actions = [
+  { id: 'blog', name: 'Blog', shortcut: ['b'], perform: () => {} },
+];
+
+export default () => (
+  <ReactKbar actions={actions}>
+    <button>Cmd + K 打开命令面板</button>
+  </ReactKbar>
+);
+```
+
+## 命令
+
+```bash
+pnpm dev         # Rspress 文档站（端口 4321）
+pnpm build       # 构建库到 dist/
+pnpm test        # 跑测试
+pnpm typecheck   # 类型检查
+pnpm docs:build  # 构建静态文档站到 doc_build/
+```

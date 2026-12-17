@@ -1,33 +1,26 @@
 import React from 'react';
-import { KBarResults, ActionId, ActionImpl, useMatches } from 'kbar';
-import cx from 'classnames';
+import { KBarResults, useMatches } from 'kbar';
+import type { ActionId, ActionImpl } from 'kbar';
 
-const ResultItem = React.forwardRef(
-  (
-    {
-      action,
-      active,
-      currentRootActionId
-    }: {
-      action: ActionImpl;
-      active: boolean;
-      currentRootActionId: ActionId;
-    },
-    ref: React.Ref<HTMLDivElement>
-  ) => {
+const CLASS_NAME = 'react-kbar';
+
+type ResultItemProps = {
+  action: ActionImpl;
+  active: boolean;
+  currentRootActionId: ActionId;
+};
+
+const ResultItem = React.forwardRef<HTMLDivElement, ResultItemProps>(
+  ({ action, active, currentRootActionId }, ref) => {
     const ancestors = React.useMemo(() => {
       if (!currentRootActionId) return action.ancestors;
       const index = action.ancestors.findIndex((ancestor) => ancestor.id === currentRootActionId);
-      // +1 removes the currentRootAction; e.g.
-      // if we are on the "Set theme" parent action,
-      // the UI should not display "Set theme… > Dark"
-      // but rather just "Dark"
+      // +1 去掉 currentRootAction 本身：在 "Set theme" 父级下只显示 "Dark"
       return action.ancestors.slice(index + 1);
     }, [action.ancestors, currentRootActionId]);
-    //opacity: 0;
-    // transform: scale(0.99); max-width: 600px; width: 100%; background: var(--background); color: var(--foreground); border-radius: 8px; overflow: hidden; box-shadow: var(--shadow); pointer-events: auto;
+
     return (
-      <div ref={ref} className={cx('react-kbar__hot-results', { active })}>
+      <div ref={ref} className={`${CLASS_NAME}__hot-results${active ? ' active' : ''}`}>
         <div>
           {action.icon && action.icon}
           <div>
@@ -38,14 +31,16 @@ const ResultItem = React.forwardRef(
                     <span
                       style={{
                         opacity: 0.5,
-                        marginRight: 8
-                      }}>
+                        marginRight: 8,
+                      }}
+                    >
                       {ancestor.name}
                     </span>
                     <span
                       style={{
-                        marginRight: 8
-                      }}>
+                        marginRight: 8,
+                      }}
+                    >
                       &rsaquo;
                     </span>
                   </React.Fragment>
@@ -56,9 +51,9 @@ const ResultItem = React.forwardRef(
           </div>
         </div>
         {action.shortcut?.length ? (
-          <div aria-hidden className="react-kbar__shortcut">
+          <div aria-hidden className={`${CLASS_NAME}__shortcut`}>
             {action.shortcut.map((sc) => (
-              <kbd className="react-kbar__kbd" key={sc}>
+              <kbd className={`${CLASS_NAME}__kbd`} key={sc}>
                 {sc}
               </kbd>
             ))}
@@ -66,8 +61,9 @@ const ResultItem = React.forwardRef(
         ) : null}
       </div>
     );
-  }
+  },
 );
+ResultItem.displayName = 'ResultItem';
 
 export default function Results() {
   const { results, rootActionId } = useMatches();
@@ -75,7 +71,9 @@ export default function Results() {
     <KBarResults
       items={results}
       onRender={({ item, active }) => {
-        if (typeof item === 'string') return <div className="react-kbar__group-name">{item}</div>;
+        if (typeof item === 'string') {
+          return <div className={`${CLASS_NAME}__group-name`}>{item}</div>;
+        }
         return (
           <ResultItem action={item} active={active} currentRootActionId={rootActionId as string} />
         );

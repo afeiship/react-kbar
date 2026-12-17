@@ -1,0 +1,66 @@
+# ReactKbar
+
+基于 kbar 的命令面板封装：把浮层、搜索框和结果列表包好，使用方只需提供 actions 和 children。
+
+文档示例使用 Tailwind CSS 编写，重点看 `ReactKbar` 的用法即可。
+
+## 基础用法
+
+`children` 是面板挂载后页面上的内容；按下 `⌘K`（Windows / Linux 为 `Ctrl+K`）即可唤出命令面板。
+
+```jsx preview
+import ReactKbar from '@jswork/react-kbar';
+
+const actions = [
+  {
+    id: 'home',
+    name: '回到首页',
+    shortcut: ['g', 'h'],
+    keywords: 'home index',
+    perform: () => alert('Home'),
+  },
+  {
+    id: 'settings',
+    name: '打开设置',
+    shortcut: ['g', 's'],
+    keywords: 'settings preferences',
+    perform: () => alert('Settings'),
+  },
+  {
+    id: 'theme',
+    name: '切换主题',
+    keywords: 'theme dark light',
+    children: [
+      { id: 'dark', name: '深色模式', perform: () => alert('Dark') },
+      { id: 'light', name: '浅色模式', perform: () => alert('Light') },
+    ],
+  },
+];
+
+export default () => {
+  return (
+    <div className="flex items-center justify-center rounded-xl border border-dashed border-slate-300 bg-slate-50 p-8">
+      <button
+        type="button"
+        className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white"
+        onClick={() => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', metaKey: true }))}
+      >
+        ⌘K 打开命令面板
+      </button>
+    </div>
+  );
+};
+```
+
+## 自定义样式
+
+通过 `className` 给浮层附加类名，可配合自己的 CSS 覆盖默认外观；默认样式类统一以 `react-kbar__` 开头。
+
+```jsx
+import ReactKbar from '@jswork/react-kbar';
+import '@jswork/react-kbar/style.css';
+```
+
+## API
+
+<API moduleName="ReactKbar" />
